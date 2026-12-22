@@ -1,37 +1,57 @@
-const {test, expect} = require('@playwright/test');
 
-test("Login Automation", async({page}) => {
-        await page.goto("https://demoqa.com/automation-practice-form");
-    
-        console.log("login page opened");
+const { test, expect } = require('@playwright/test');
 
-        await page.locator("#username").fill('tomsmith');
-        console.log("username entered");
+test("Practice Form Automation", async ({ page }) => {
 
-        await page.locator("#password").fill("SuperSecretPassword!");  
-        console.log("Password entered");
+    await page.goto("https://demoqa.com/automation-practice-form");
 
-        await page.getByLabel('Male').check();
-        console.log('Radio button selected');
+    console.log("Practice form opened successfully");
 
-        await page.locator("Mobile(10 Digits)").fill("1234567891");  
-        console.log("Ph.no entered");
+    await page.locator("#firstName").fill("Tom");
+    console.log("First name entered");
 
-        await page.locator("Date of Birth").fill("11 11 2005");  
-        console.log("DOB entered");
+    await page.locator("#lastName").fill("Smith");
+    console.log("Last name entered");
 
-        await page.locator("Date of Birth").fill("11 11 2005");  
-        console.log("DOB entered");
+    await page.locator("#userEmail").fill("tomsmith@example.com");
+    console.log("Email entered");
 
-        
-        await expect(page.locator('#flash'))
-            .toContainText('You logged into a secure area!');
-        console.log("Success Message Verified");
+    await page.getByText("Male", { exact: true }).click();
+    console.log("Gender selected");
 
-        await expect(page.locator('a[href="/logout"]')).toBeVisible();
-        console.log("Logout button verified");
+    await page.locator("#userNumber").fill("1234567891");
+    console.log("Mobile number entered");
 
-        console.log("Logout Automation completed Succesfully!");
+    await page.locator("#dateOfBirthInput").fill("11 Nov 2005");
 
-        await page.waitForTimeout(10000);
+    await page.locator("#subjectsInput").fill("Maths");
+    await page.keyboard.press("Enter");
+    console.log("Subject entered");
+
+    await page.getByText("Sports", { exact: true }).click();
+    console.log("Hobby selected");
+
+    await page.locator("#currentAddress").fill("Mangaluru, Karnataka");
+    console.log("Address entered");
+
+    await page.locator("#state").click();
+    await page.getByText("NCR", { exact: true }).click();
+
+    await page.locator("#city").click();
+    await page.getByText("Delhi", { exact: true }).click();
+
+    console.log("State and city selected");
+
+    await page.locator("#submit").click();
+    console.log("Form submitted");
+
+    await expect(page.locator("#example-modal-sizes-title-lg"))
+        .toHaveText("Thanks for submitting the form");
+
+    console.log("Success message verified");
+
+    await page.waitForTimeout(3000);
+
+    console.log("Practice Form Automation completed successfully!");
+
 });
